@@ -25,3 +25,7 @@ export type Item =
 			name?: string | null;
 			title: string;
 	  };
+
+export type ORPCReturnType<T extends RoutePath> = NonNullable<
+	Awaited<ReturnType<T>>
+>[number];
